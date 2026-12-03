@@ -1,0 +1,15 @@
+runtime: php85
+entrypoint: serve router.php
+
+automatic_scaling:
+  max_instances: 1
+
+handlers:
+# Archivos estáticos
+- url: /(.+\.(css|js|gif|png|jpg|jpeg|svg|ico|webp))$
+  static_files: \1
+  upload: .+\.(css|js|gif|png|jpg|jpeg|svg|ico|webp)$
+
+# Todo lo demás pasa por PHP
+- url: /.*
+  script: auto
